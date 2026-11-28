@@ -6,13 +6,13 @@
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bespaarcheck · Offgrid energiesystemen</title>
-<meta name="description" content="Beantwoord vier vragen en zie wat een huis dat als één systeem werkt jou per jaar kan opleveren.">
+<meta name="description" content="Vul je huis, je installatie en je verbruik in en zie wat een huis dat als één systeem werkt jou per jaar kan opleveren.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Offgrid energiesystemen">
 <meta property="og:title" content="Bespaarcheck · Offgrid energiesystemen">
-<meta property="og:description" content="Beantwoord vier vragen en zie wat een huis dat als één systeem werkt jou per jaar kan opleveren.">
+<meta property="og:description" content="Vul je huis, je installatie en je verbruik in en zie wat een huis dat als één systeem werkt jou per jaar kan opleveren.">
 <meta property="og:url" content="https://www.offgridenergiesystemen.nl/bespaarcheck.html">
 <meta property="og:image" content="https://www.offgridenergiesystemen.nl/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,12 +20,24 @@
 <meta property="og:image:alt" content="Offgrid energiesystemen – Je huis als één werkend systeem">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bespaarcheck · Offgrid energiesystemen">
-<meta name="twitter:description" content="Beantwoord vier vragen en zie wat een huis dat als één systeem werkt jou per jaar kan opleveren.">
+<meta name="twitter:description" content="Vul je huis, je installatie en je verbruik in en zie wat een huis dat als één systeem werkt jou per jaar kan opleveren.">
 <meta name="twitter:image" content="https://www.offgridenergiesystemen.nl/assets/images/og-image.jpg">
 <meta name="theme-color" content="#151A21">
 <link rel="canonical" href="https://www.offgridenergiesystemen.nl/bespaarcheck.html">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <link rel="stylesheet" href="assets/style.css?v=20261218">
+<style>
+/* Drie blokken in de bespaarcheck: je huis, je installatie, je verbruik. De kop heeft dezelfde
+   opmaak als de legend van een vraag, met een lijn eronder als scheiding tussen de blokken. */
+.check .blok{display:flex;flex-direction:column;gap:26px}
+.check .blok-kop{margin:0;padding:0 0 10px;border-bottom:1px solid var(--rand);font-size:19px;font-weight:600;line-height:1.3;color:var(--donker)}
+/* De vragenlijst is te lang geworden om het uitslagpaneel mee te laten rekken; op een breed scherm
+   blijft de uitslag in beeld staan terwijl je de blokken invult. */
+@media (min-width:981px){
+  .check{align-items:start}
+  .check .uitslag{position:sticky;top:110px}
+}
+</style>
 </head>
 <body>
 
@@ -41,9 +53,9 @@
 <section class="pkop">
   <div class="wrap">
     <a class="terug" href="index.html">← Terug naar de homepage</a>
-    <p class="eyebrow">Gratis · vier vragen</p>
+    <p class="eyebrow">Gratis · je huis, je installatie, je verbruik</p>
     <h1>Doe de <em>bespaarcheck</em></h1>
-    <p class="lead">Beantwoord vier korte vragen en zie direct wat een huis dat als één systeem werkt jou ongeveer per jaar kan opleveren. Geen account, geen mailadres, geen verplichting.</p>
+    <p class="lead">Vul in wat je weet. Drie korte blokken over je huis, je installatie en je verbruik, en je ziet direct wat een huis dat als één systeem werkt jou ongeveer per jaar kan opleveren. Geen account, geen mailadres, geen verplichting.</p>
   </div>
 </section>
 
@@ -51,45 +63,83 @@
   <div class="wrap">
     <div id="bespaarcheck" class="check">
       <div class="vragen">
-        <fieldset>
-          <legend>1. In wat voor woning woon je?</legend>
-          <div class="opts">
-            <button type="button" class="opt bc-opt" data-type="flat" aria-pressed="false">Appartement of flat</button>
-            <button type="button" class="opt bc-opt" data-type="tussen" aria-pressed="true">Tussenwoning</button>
-            <button type="button" class="opt bc-opt" data-type="hoek" aria-pressed="false">Hoekwoning of twee-onder-een-kap</button>
-            <button type="button" class="opt bc-opt" data-type="vrij" aria-pressed="false">Vrijstaand of villa</button>
-          </div>
-        </fieldset>
+        <div class="blok">
+          <p class="blok-kop">Je huis</p>
+          <fieldset>
+            <legend>In wat voor woning woon je?</legend>
+            <div class="opts">
+              <button type="button" class="opt bc-opt" data-type="flat" aria-pressed="false">Appartement of flat</button>
+              <button type="button" class="opt bc-opt" data-type="tussen" aria-pressed="true">Tussenwoning</button>
+              <button type="button" class="opt bc-opt" data-type="hoek" aria-pressed="false">Hoekwoning of twee-onder-een-kap</button>
+              <button type="button" class="opt bc-opt" data-type="vrij" aria-pressed="false">Vrijstaand of villa</button>
+            </div>
+          </fieldset>
 
-        <fieldset>
-          <legend>2. Wat heb je al in huis?</legend>
-          <p class="hint">Kies alles wat van toepassing is.</p>
-          <div class="opts">
-            <button type="button" class="opt bc-opt" data-feat="pv" aria-pressed="false">Zonnepanelen</button>
-            <button type="button" class="opt bc-opt" data-feat="bat" aria-pressed="false">Thuisbatterij</button>
-            <button type="button" class="opt bc-opt" data-feat="wp" aria-pressed="false">Warmtepomp</button>
-            <button type="button" class="opt bc-opt" data-feat="ev" aria-pressed="false">Elektrische auto</button>
-            <button type="button" class="opt bc-opt" data-feat="ems" aria-pressed="false">Energiemanagement of domotica</button>
-          </div>
-        </fieldset>
+          <fieldset>
+            <legend>Wanneer is de woning gebouwd?</legend>
+            <div class="opts">
+              <button type="button" class="opt bc-opt" data-bouwjaar="oud" aria-pressed="false">Voor 1975</button>
+              <button type="button" class="opt bc-opt" data-bouwjaar="mid" aria-pressed="true">1975 – 1991</button>
+              <button type="button" class="opt bc-opt" data-bouwjaar="nieuw" aria-pressed="false">1992 – 2005</button>
+              <button type="button" class="opt bc-opt" data-bouwjaar="recent" aria-pressed="false">Na 2005</button>
+            </div>
+          </fieldset>
 
-        <fieldset>
-          <legend>3. Weet je je jaarverbruik? <span style="font-weight:400;color:var(--muted)">(optioneel)</span></legend>
-          <div class="velden">
-            <div><label for="bc-kwh">Stroom (kWh per jaar)</label><input id="bc-kwh" type="number" inputmode="numeric" min="0" step="100" placeholder="Bijv. 2.700"></div>
-            <div><label for="bc-gas">Gas (m³ per jaar)</label><input id="bc-gas" type="number" inputmode="numeric" min="0" step="50" placeholder="Bijv. 1.000"></div>
-          </div>
-          <p class="hint" style="margin-top:10px">Laat je dit leeg, dan rekenen we met een gemiddelde voor jouw type woning.</p>
-        </fieldset>
+          <fieldset>
+            <legend>Hoe geef je de warmte af?</legend>
+            <div class="opts">
+              <button type="button" class="opt bc-opt" data-afgifte="rad" aria-pressed="true">Radiatoren</button>
+              <button type="button" class="opt bc-opt" data-afgifte="mix" aria-pressed="false">Deels vloerverwarming</button>
+              <button type="button" class="opt bc-opt" data-afgifte="lt" aria-pressed="false">Vloerverwarming of lagetemperatuurradiatoren</button>
+            </div>
+          </fieldset>
+        </div>
 
-        <fieldset>
-          <legend>4. Wil je stroom houden bij een stroomstoring?</legend>
-          <p class="hint">Met noodstroom blijven de koelkast, verlichting, internet en de cv-ketel werken als het net uitvalt.</p>
-          <div class="opts">
-            <button type="button" class="opt bc-opt" data-nood="ja" aria-pressed="false">Ja, noodstroom</button>
-            <button type="button" class="opt bc-opt" data-nood="nee" aria-pressed="true">Niet nodig</button>
-          </div>
-        </fieldset>
+        <div class="blok">
+          <p class="blok-kop">Je installatie</p>
+          <fieldset>
+            <legend>Wat heb je al in huis?</legend>
+            <p class="hint">Kies alles wat van toepassing is.</p>
+            <div class="opts">
+              <button type="button" class="opt bc-opt" data-feat="pv" aria-pressed="false">Zonnepanelen</button>
+              <button type="button" class="opt bc-opt" data-feat="bat" aria-pressed="false">Thuisbatterij</button>
+              <button type="button" class="opt bc-opt" data-feat="wp" aria-pressed="false">Warmtepomp</button>
+              <button type="button" class="opt bc-opt" data-feat="ev" aria-pressed="false">Elektrische auto</button>
+              <button type="button" class="opt bc-opt" data-feat="ems" aria-pressed="false">Energiemanagement of domotica</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Noodstroom gewenst?</legend>
+            <p class="hint">Met noodstroom blijven de koelkast, verlichting, internet en de cv-ketel werken als het net uitvalt.</p>
+            <div class="opts">
+              <button type="button" class="opt bc-opt" data-nood="ja" aria-pressed="false">Ja, noodstroom</button>
+              <button type="button" class="opt bc-opt" data-nood="nee" aria-pressed="true">Niet nodig</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="blok">
+          <p class="blok-kop">Je verbruik</p>
+          <fieldset>
+            <legend>Je jaarverbruik <span style="font-weight:400;color:var(--muted)">(optioneel)</span></legend>
+            <div class="velden">
+              <div><label for="bc-kwh">Stroom (kWh per jaar)</label><input id="bc-kwh" type="number" inputmode="numeric" min="0" step="100" placeholder="Bijv. 2.700"></div>
+              <div><label for="bc-gas">Gas (m³ per jaar)</label><input id="bc-gas" type="number" inputmode="numeric" min="0" step="50" placeholder="Bijv. 1.000"></div>
+            </div>
+            <p class="hint" style="margin-top:10px">Laat je dit leeg, dan rekenen we met een gemiddelde voor jouw type woning.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Is er overdag iemand thuis?</legend>
+            <p class="hint">Dit bepaalt hoeveel van je zonnestroom je direct zelf gebruikt.</p>
+            <div class="opts">
+              <button type="button" class="opt bc-opt" data-profiel="werk" aria-pressed="false">Doordeweeks overdag niemand thuis</button>
+              <button type="button" class="opt bc-opt" data-profiel="deels" aria-pressed="true">Deels thuis of thuiswerken</button>
+              <button type="button" class="opt bc-opt" data-profiel="thuis" aria-pressed="false">Overdag meestal iemand thuis</button>
+            </div>
+          </fieldset>
+        </div>
       </div>
 
       <div class="uitslag" aria-live="polite">
@@ -116,9 +166,9 @@
     <p class="lead">We rekenen met gemiddelden voor jouw type woning en de tarieven na het einde van de salderingsregeling. De onderkant van de bandbreedte is wat je vrijwel zeker haalt.</p>
     <p class="klein">Inzicht en zelf gebruiken zitten in al deze berekeningen; daarom staan ze er niet als losse maatregel bij.</p>
     <div class="drie-kaarten">
-      <div class="kaart"><span class="kaart-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l2.5 10h-19z"/><path d="M3.8 9h16.4M9.5 4 8.8 14M14.5 4l.7 10M12 14v4M8 20h8"/></svg></span><h3>Zonnepanelen</h3><p>Een kwart van de opwek gebruik je direct zelf. De rest lever je terug tegen een lage vergoeding.</p></div>
+      <div class="kaart"><span class="kaart-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l2.5 10h-19z"/><path d="M3.8 9h16.4M9.5 4 8.8 14M14.5 4l.7 10M12 14v4M8 20h8"/></svg></span><h3>Zonnepanelen</h3><p>Een derde tot bijna de helft van de opwek gebruik je direct zelf, afhankelijk van of er overdag iemand thuis is. De rest lever je terug tegen een lage vergoeding.</p></div>
       <div class="kaart"><span class="kaart-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15.5" height="10" rx="1.5"/><path d="M21 10.5v3"/><path d="m11.8 8.8-2.6 3.5h3.2l-2.6 3.5"/></svg></span><h3>Thuisbatterij</h3><p>Je slaat een deel van je zonnestroom op voor de avond, in plaats van het terug te leveren.</p></div>
-      <div class="kaart"><span class="kaart-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><mask id="wp-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28"><rect width="28" height="28" fill="#fff" stroke="none"/><path d="M21.6 26.2c-2.6 0-4.4-1.8-4.4-4.2 0-2.6 2.1-3.6 2.6-6.6 1.3.9 2.1 2.2 2.2 3.4.6-.5 1-1.2 1.1-2 1.6 1.4 2.9 3.2 2.9 5.2 0 2.4-1.8 4.2-4.4 4.2z" fill="#151A21" stroke="#151A21" stroke-width="4"/></mask></defs><g mask="url(#wp-mask)"><rect x="1.8" y="4.8" width="18.4" height="13.4" rx="2"/><circle cx="8.3" cy="11.5" r="4.3"/><path d="M8.3 11.5 L8.3 8.4 M8.3 11.5 L11 13 M8.3 11.5 L5.6 13"/><path d="M14.8 8.6h3 M14.8 11.5h3 M14.8 14.4h3"/><path d="M4.5 18.2v2 M17.5 18.2v2"/></g><path d="M21.6 26.2c-2.6 0-4.4-1.8-4.4-4.2 0-2.6 2.1-3.6 2.6-6.6 1.3.9 2.1 2.2 2.2 3.4.6-.5 1-1.2 1.1-2 1.6 1.4 2.9 3.2 2.9 5.2 0 2.4-1.8 4.2-4.4 4.2z"/></svg></span><h3>Hybride warmtepomp</h3><p>De helft van je gasverbruik vervangen door stroom. Een warmtepomp haalt per kilowattuur stroom ongeveer vier kilowattuur warmte uit de buitenlucht, dus een COP van 4.</p></div>
+      <div class="kaart"><span class="kaart-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><mask id="wp-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28"><rect width="28" height="28" fill="#fff" stroke="none"/><path d="M21.6 26.2c-2.6 0-4.4-1.8-4.4-4.2 0-2.6 2.1-3.6 2.6-6.6 1.3.9 2.1 2.2 2.2 3.4.6-.5 1-1.2 1.1-2 1.6 1.4 2.9 3.2 2.9 5.2 0 2.4-1.8 4.2-4.4 4.2z" fill="#151A21" stroke="#151A21" stroke-width="4"/></mask></defs><g mask="url(#wp-mask)"><rect x="1.8" y="4.8" width="18.4" height="13.4" rx="2"/><circle cx="8.3" cy="11.5" r="4.3"/><path d="M8.3 11.5 L8.3 8.4 M8.3 11.5 L11 13 M8.3 11.5 L5.6 13"/><path d="M14.8 8.6h3 M14.8 11.5h3 M14.8 14.4h3"/><path d="M4.5 18.2v2 M17.5 18.2v2"/></g><path d="M21.6 26.2c-2.6 0-4.4-1.8-4.4-4.2 0-2.6 2.1-3.6 2.6-6.6 1.3.9 2.1 2.2 2.2 3.4.6-.5 1-1.2 1.1-2 1.6 1.4 2.9 3.2 2.9 5.2 0 2.4-1.8 4.2-4.4 4.2z"/></svg></span><h3>Warmtepomp</h3><p>Bij een matig geïsoleerde woning neemt een hybride pomp de helft tot twee derde van de verwarming over; is de woning goed geïsoleerd en geeft de afgifte het toe, dan kan alle verwarming en het warme water van het gas af. Een warmtepomp haalt per kilowattuur stroom ongeveer vier kilowattuur warmte uit de buitenlucht.</p></div>
       <div class="kaart"><span class="kaart-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><path d="m12.5 8.8-2 3.2h3l-2 3.2"/></svg></span><h3>Slim regelen</h3><p>Het energiemanagementsysteem laat je installaties samenwerken: laden als stroom goedkoop is, de warmtepomp op zonnestroom, de auto in de goedkoopste uren. Daarvoor is een dynamisch contract nodig.</p></div>
     </div>
   </div>
@@ -166,6 +216,6 @@
 </footer>
 
 <script src="assets/js/kop.js?v=20261131"></script>
-<script src="assets/js/main.js?v=20261131"></script>
+<script src="assets/js/main.js?v=20261219"></script>
 </body>
 </html>
