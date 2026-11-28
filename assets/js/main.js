@@ -23,6 +23,9 @@
 })();
 
 /* Offgrid energiesystemen – bespaarcheck
+   Rekent met dezelfde uitgangspunten als de rekentool: het gas wordt gesplitst in koken, warm water
+   en ruimteverwarming, de warmtepomp is hybride of volledig elektrisch (afhankelijk van bouwjaar en
+   afgifte) en het zelfgebruik van de opwek volgt het verbruiksprofiel.
    Pas hier de uitgangspunten aan als de energieprijzen veranderen. */
 (function () {
   var PRIJS_STROOM = 0.27;          // € per kWh, gemiddeld
@@ -30,6 +33,25 @@
   var TERUGLEVERVERGOEDING = 0.03;  // € per kWh, na het einde van de salderingsregeling
   var PRIJSVERSCHIL = 0.10;         // € per kWh, verschil tussen dure en goedkope uren bij een dynamisch contract
   var EV_KWH = 2500;                // kWh per jaar die een elektrische auto thuis laadt
+  var NOOD_RESERVE = 0.85;          // met noodstroom houdt de batterij een deel van de capaciteit achter de hand
+
+  // Aandeel van de opwek dat je direct zelf gebruikt, zonder batterij. Gekalibreerd op de rekentool
+  // (tussenwoning, 2.700 kWh verbruik en 2.700 kWh opwek): thuis 42%, deels 40%, werk 34%. Met een
+  // batterij komt de simulatie op ongeveer 72%; dat verschil zit in de batterijregel hieronder, dus
+  // hier alleen een kleine stap en geen dubbele telling.
+  var ZELF = { thuis: 0.42, deels: 0.40, werk: 0.34 };
+  var ZELF_BAT = 0.15;
+  var ZELF_MAX = 0.75;
+
+  // Gas splitsen zoals de rekentool: koken, warm water en de rest voor ruimteverwarming.
+  var PERSONEN = 3;                 // het aantal bewoners wordt hier niet gevraagd
+  var KOKEN_MAX = 30;               // m³ per jaar
+  var WATER_PER_PERSOON = 90;       // m³ per jaar
+  var WARMTE_PER_M3 = 8.8;          // nuttige warmte ruimteverwarming per m³ gas
+  var TAPWATER_PER_M3 = 7.5;        // nuttige warmte warm water per m³ gas
+  var VASTE_GASKOSTEN = 221.79 + 100; // netbeheerkosten + vaste leveringskosten gas vallen weg
+  var SCOP = { rad: 3.4, mix: 3.8, lt: 4.2 };
+  var ISO = { oud: 'slecht', mid: 'slecht', nieuw: 'redelijk', recent: 'goed' };
 
   var root = document.getElementById('bespaarcheck');
   if (!root || !document.getElementById('bc-range')) return;
@@ -41,7 +63,7 @@
     hoek:   { kwh: 3000, gas: 1300, pv: 3100, bat: 10 },
     vrij:   { kwh: 3600, gas: 1900, pv: 4300, bat: 12 }
   };
-  var state = { type: 'tussen', has: {}, nood: false };
+  var state = { type: 'tussen', bouwjaar: 'mid', afgifte: 'rad', profiel: 'deels', has: {}, nood: false };
 
   var kwhIn = document.getElementById('bc-kwh');
   var gasIn = document.getElementById('bc-gas');
@@ -49,7 +71,6 @@
   var linesEl = document.getElementById('bc-lines');
   var emptyEl = document.getElementById('bc-empty');
   var noodEl = document.getElementById('bc-nood');
-  var NOOD_RESERVE = 0.85;          // met noodstroom houdt de batterij een deel van de capaciteit achter de hand
   document.getElementById('bc-assump').textContent =
     '€ ' + fmt(PRIJS_STROOM) + ' per kWh, € ' + fmt(PRIJS_GAS) + ' per m³ gas, € ' + fmt(TERUGLEVERVERGOEDING) +
     ' per kWh terugleververgoeding na het einde van de salderingsregeling op 1 januari 2027 en voor slim regelen een dynamisch energiecontract';
@@ -59,14 +80,13 @@
   function round(n, step) { return Math.round(n / step) * step; }
 
   // Waarde van slim regelen, voor het systeem zoals het na het advies is
-  function ems(t, kwh, gas, has) {
+  function ems(t, kwh, wpKwh, has) {
     var parts = [];
-    var wpKwh = has.wp ? t.gas * 3 : (gas > 0 ? 0.5 * gas * 2.5 : 0);
     // 1. Zonnestroom slim inzetten: 10% van de opwek naar eigen gebruik in plaats van terugleveren
     parts.push(['Zonnestroom zelf gebruiken', 0.10 * t.pv * (PRIJS_STROOM - TERUGLEVERVERGOEDING)]);
     // 2. Batterij laden in goedkope uren en ontladen in dure uren: 200 cycli per jaar, 60% van de capaciteit
     parts.push(['Batterij laden als stroom goedkoop is', 200 * 0.6 * t.bat * 0.9 * PRIJSVERSCHIL * (state.nood ? NOOD_RESERVE : 1)]);
-    // 3. Warmtepomp draait vaker op zonnestroom en in goedkope uren
+    // 3. Warmtepomp draait vaker op zonnestroom en in goedkope uren; wpKwh is het stroomverbruik van de pomp
     if (wpKwh > 0) parts.push(['Warmtepomp op goedkope uren', wpKwh * 0.3 * PRIJSVERSCHIL]);
     // 4. Auto laden in de goedkoopste uren en op zonnestroom
     if (has.ev) parts.push(['Auto slim laden', EV_KWH * 0.8 * PRIJSVERSCHIL]);
@@ -82,13 +102,43 @@
     kwhIn.placeholder = 'Bijv. ' + t.kwh.toLocaleString('nl-NL');
     gasIn.placeholder = 'Bijv. ' + t.gas.toLocaleString('nl-NL');
     var lines = [];
-    if (!has.pv) lines.push([state.type === 'flat' ? 'Zonnepanelen (bij een geschikt dak)' : 'Zonnepanelen',
-      0.25 * t.pv * PRIJS_STROOM + 0.75 * t.pv * TERUGLEVERVERGOEDING]);
-    // Noodstroom gewenst: altijd een batterij in het advies
-    if (!has.bat) lines.push([state.nood ? 'Thuisbatterij met noodstroom' : 'Thuisbatterij', 0.2 * t.pv * (PRIJS_STROOM - TERUGLEVERVERGOEDING) * (state.nood ? NOOD_RESERVE : 1)]);
-    if (!has.wp && gas > 0) { var saved = 0.5 * gas; lines.push(['Hybride warmtepomp', saved * PRIJS_GAS - saved * 2.5 * PRIJS_STROOM]); }
+    if (!has.pv) {
+      // Zelfgebruik volgt het verbruiksprofiel. De batterij zit altijd in het advies (bestaand of
+      // meegeleverd), dus de stap voor de batterij telt hier altijd mee.
+      var zelf = Math.min(ZELF_MAX, ZELF[state.profiel] + ZELF_BAT);
+      lines.push([state.type === 'flat' ? 'Zonnepanelen (bij een geschikt dak)' : 'Zonnepanelen',
+        zelf * t.pv * PRIJS_STROOM + (1 - zelf) * t.pv * TERUGLEVERVERGOEDING]);
+    }
+    // Noodstroom gewenst: altijd een batterij in het advies. De besparing hangt aan de capaciteit:
+    // 250 cycli per jaar en 90% van de capaciteit bruikbaar, niet aan een percentage van de opwek.
+    if (!has.bat) lines.push([state.nood ? 'Thuisbatterij met noodstroom' : 'Thuisbatterij',
+      250 * 0.9 * t.bat * PRIJSVERSCHIL * (state.nood ? NOOD_RESERVE : 1)]);
+
+    // Gas splitsen en de warmtepomp kiezen, net als de rekentool. wpKwh is het stroomverbruik van de
+    // pomp en gaat ook naar de EMS-regel; die rekent niet meer met de helft van het gas.
+    var wpKwh = 0, volledig = false, volledigGetoond = false;
+    if (gas > 0) {
+      var koken = Math.min(KOKEN_MAX, 0.30 * gas);
+      var water = Math.min(gas - koken, WATER_PER_PERSOON * PERSONEN);
+      var heat  = Math.max(0, gas - koken - water);
+      var iso = ISO[state.bouwjaar], lt = state.afgifte === 'lt', scop = SCOP[state.afgifte];
+      volledig = iso === 'goed' || (iso === 'redelijk' && (state.bouwjaar !== 'mid' || lt));
+      if (volledig) {
+        wpKwh = heat * WARMTE_PER_M3 / scop + water * TAPWATER_PER_M3 / 2.5;
+        if (!has.wp) {
+          volledigGetoond = true;
+          lines.push(['Volledig elektrische warmtepomp',
+            heat * PRIJS_GAS + water * PRIJS_GAS - wpKwh * PRIJS_STROOM + VASTE_GASKOSTEN, null,
+            'Alle verwarming en warm water van het gas af. Dat kan alleen als je woning goed genoeg geïsoleerd is; dat controleren we bij de opname.']);
+        }
+      } else {
+        var dek = iso === 'slecht' ? 0.50 : 0.62;
+        wpKwh = heat * dek * WARMTE_PER_M3 / scop;
+        if (!has.wp) lines.push(['Hybride warmtepomp', heat * dek * PRIJS_GAS - wpKwh * PRIJS_STROOM]);
+      }
+    }
     if (!has.ems) {
-      var parts = ems(t, kwh, gas, has);
+      var parts = ems(t, kwh, wpKwh, has);
       lines.push(['Slim regelen met EMS', parts.reduce(function (s, p) { return s + p[1]; }, 0), parts]);
     }
     lines = lines.filter(function (l) { return l[1] > 0; });
@@ -116,6 +166,14 @@
         });
         li.appendChild(sub);
       }
+      // Toelichting onder een post, bijvoorbeeld de voorwaarde bij volledig elektrisch verwarmen.
+      if (l[3]) {
+        var note = document.createElement('p');
+        note.className = 'klein';
+        note.style.cssText = 'margin:8px 0 0';
+        note.textContent = l[3];
+        li.appendChild(note);
+      }
       linesEl.appendChild(li);
     });
     noodEl.hidden = !state.nood;
@@ -124,13 +182,37 @@
       : 'Noodstroom: een thuisbatterij met noodstroomfunctie houdt bij een storing de belangrijkste groepen een dag of langer aan. Hij houdt daarvoor een deel van zijn capaciteit achter de hand, dus de besparing is iets lager. Noodstroom zelf levert geen geld op, maar maakt je minder afhankelijk van het net.';
     emptyEl.hidden = lines.length > 0;
     linesEl.hidden = lines.length === 0;
-    rangeEl.textContent = total > 0 ? eur(round(total * 0.7, 50)) + ' – ' + eur(round(total, 50)) : 'Al goed op weg';
+    // Volledig elektrisch hangt sterker van aannames af (isolatie, afgifte, hoeveel warmte de pomp
+    // echt haalt) dan een hybride pomp. Daarom daar een bredere bandbreedte: 60–100% in plaats van 70–100%.
+    var onderkant = volledigGetoond ? 0.6 : 0.7;
+    rangeEl.textContent = total > 0 ? eur(round(total * onderkant, 50)) + ' – ' + eur(round(total, 50)) : 'Al goed op weg';
   }
 
   root.querySelectorAll('[data-type]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.type = btn.getAttribute('data-type');
       root.querySelectorAll('[data-type]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      calc();
+    });
+  });
+  root.querySelectorAll('[data-bouwjaar]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.bouwjaar = btn.getAttribute('data-bouwjaar');
+      root.querySelectorAll('[data-bouwjaar]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      calc();
+    });
+  });
+  root.querySelectorAll('[data-afgifte]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.afgifte = btn.getAttribute('data-afgifte');
+      root.querySelectorAll('[data-afgifte]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      calc();
+    });
+  });
+  root.querySelectorAll('[data-profiel]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.profiel = btn.getAttribute('data-profiel');
+      root.querySelectorAll('[data-profiel]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
       calc();
     });
   });
