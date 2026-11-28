@@ -37,6 +37,23 @@
   .check{align-items:start}
   .check .uitslag{position:sticky;top:110px}
 }
+/* Energielabel: de trap van het officiële label, klikbaar. De kleuren benaderen de officiële
+   schaal; de exacte tinten komen later uit het officiële voorbeeld. */
+.labels{display:flex;align-items:flex-end;gap:2px;margin-top:16px;max-width:560px}
+.lab{flex:1;font:inherit;font-weight:700;font-size:11.5px;line-height:1;padding:0 0 7px;cursor:pointer;
+  background:var(--c);color:var(--t);border:0;border-radius:2px 2px 0 0;height:var(--h);
+  display:flex;align-items:flex-end;justify-content:center;letter-spacing:-.01em;
+  transition:transform .12s ease,box-shadow .12s ease}
+.lab:hover{transform:translateY(-3px)}
+.lab:focus-visible{outline:2px solid var(--donker);outline-offset:2px}
+.lab[aria-pressed="true"]{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--donker)}
+.lab-weet{margin-top:14px}
+/* Op een telefoon is de trap smal: de letters krimpen mee, zodat A++++ binnen zijn eigen balk
+   blijft en niet over de buurman heen loopt. */
+@media (max-width:600px){
+  .labels{gap:1px}
+  .lab{font-size:clamp(8px,2.4vw,11.5px)}
+}
 </style>
 </head>
 <body>
@@ -76,13 +93,22 @@
           </fieldset>
 
           <fieldset>
-            <legend>Wanneer is de woning gebouwd?</legend>
-            <div class="opts">
-              <button type="button" class="opt bc-opt" data-bouwjaar="oud" aria-pressed="false">Voor 1975</button>
-              <button type="button" class="opt bc-opt" data-bouwjaar="mid" aria-pressed="true">1975 – 1991</button>
-              <button type="button" class="opt bc-opt" data-bouwjaar="nieuw" aria-pressed="false">1992 – 2005</button>
-              <button type="button" class="opt bc-opt" data-bouwjaar="recent" aria-pressed="false">Na 2005</button>
+            <legend>Welk energielabel heeft je woning?</legend>
+            <p class="hint">Staat op het label of in het rapport dat je bij de koop kreeg. Weet je het niet? Dan rekenen we met een bandbreedte.</p>
+            <div class="labels" role="group" aria-label="Energielabel van je woning">
+              <button type="button" class="lab" data-label="goed" aria-pressed="false" style="--t:#fff;--h:68px;--c:#007A3D" title="Label A++++">A++++</button>
+              <button type="button" class="lab" data-label="goed" aria-pressed="false" style="--t:#fff;--h:64px;--c:#009B48" title="Label A+++">A+++</button>
+              <button type="button" class="lab" data-label="goed" aria-pressed="false" style="--t:#fff;--h:60px;--c:#33B558" title="Label A++">A++</button>
+              <button type="button" class="lab" data-label="goed" aria-pressed="false" style="--t:#0B2A1B;--h:56px;--c:#6CC24A" title="Label A+">A+</button>
+              <button type="button" class="lab" data-label="goed" aria-pressed="false" style="--t:#0B2A1B;--h:52px;--c:#A5CE3A" title="Label A">A</button>
+              <button type="button" class="lab" data-label="b" aria-pressed="true" style="--t:#3A3A00;--h:48px;--c:#D5DE2E" title="Label B">B</button>
+              <button type="button" class="lab" data-label="redelijk" aria-pressed="false" style="--t:#4A3600;--h:44px;--c:#FFD500" title="Label C">C</button>
+              <button type="button" class="lab" data-label="slecht" aria-pressed="false" style="--t:#4A2E00;--h:38px;--c:#FCAF17" title="Label D">D</button>
+              <button type="button" class="lab" data-label="slecht" aria-pressed="false" style="--t:#3D1A00;--h:33px;--c:#F47920" title="Label E">E</button>
+              <button type="button" class="lab" data-label="slecht" aria-pressed="false" style="--t:#fff;--h:28px;--c:#E63E2E" title="Label F">F</button>
+              <button type="button" class="lab" data-label="slecht" aria-pressed="false" style="--t:#fff;--h:24px;--c:#C8102E" title="Label G">G</button>
             </div>
+            <button type="button" class="opt bc-opt lab-weet" data-label="weetniet" aria-pressed="false">Weet ik niet</button>
           </fieldset>
 
           <fieldset>
@@ -146,6 +172,7 @@
         <p class="lbl">Jouw indicatie per jaar</p>
         <p id="bc-range">&nbsp;</p>
         <ul id="bc-lines"></ul>
+        <p class="klein" id="bc-why"></p>
         <p id="bc-nood" hidden></p>
         <p id="bc-empty" hidden>Je hebt al veel in huis. De winst zit nu in de afstemming en het onderhoud van je installaties. In een adviesgesprek kijken we waar nog ruimte zit.</p>
         <p class="klein">Dit is een indicatie op basis van gemiddelden, geen offerte. Uitgangspunten: <span id="bc-assump"></span>. In het adviesgesprek rekenen we het voor jouw woning precies uit.</p>
@@ -216,6 +243,6 @@
 </footer>
 
 <script src="assets/js/kop.js?v=20261131"></script>
-<script src="assets/js/main.js?v=20261219"></script>
+<script src="assets/js/main.js?v=20261220"></script>
 </body>
 </html>
