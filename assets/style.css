@@ -175,7 +175,7 @@ p{margin:0 0 14px}
 
 .contact{background:var(--donker);color:#fff;padding:96px 0}
 .contact.met-landschap{padding-bottom:290px;position:relative;overflow:hidden}
-.landschap-onder{position:absolute;left:0;right:0;bottom:0;height:240px;z-index:0;pointer-events:none}
+.landschap-onder{position:absolute;left:0;right:0;bottom:-70px;height:240px;z-index:0;pointer-events:none}
 .landschap-onder svg{width:100%;height:100%;display:block}
 .contact h2{color:#fff}
 .contact .eyebrow{color:var(--groen)}
@@ -254,7 +254,7 @@ p{margin:0 0 14px}
   .stap{grid-template-columns:40px 1fr;gap:14px}
   .accent{padding:34px}
   .breed .accent{padding:0 0 110px}
-  .landschap-onder{height:180px}
+  .landschap-onder{height:180px;bottom:-40px}
   .contact.met-landschap{padding-bottom:210px}
   .breed .glooiing{height:200px}
   .breed .glooiing svg path:first-of-type{display:none}
