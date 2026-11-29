@@ -175,6 +175,7 @@ p{margin:0 0 14px}
 
 .contact{background:var(--donker);color:#fff;padding:96px 0}
 .contact.met-landschap{padding-bottom:270px;position:relative;overflow:hidden}
+.contact.met-landschap.kort{padding-bottom:120px}
 .landschap-onder{position:absolute;left:0;right:0;top:0;bottom:0;height:100%;z-index:0;pointer-events:none}
 .landschap-onder svg{width:100%;height:100%;display:block}
 .landschap-onder-mob{display:none}
@@ -244,7 +245,7 @@ p{margin:0 0 14px}
 .prijsregel{font-size:14.5px;color:#9FAEBC;margin:10px 0 0}
 @media (max-width:980px){
   .hero .landschap{display:none}
-  .landschap-mob{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55}
+  .landschap-mob{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.75}
   .landschap-mob svg{width:100%;height:100%;display:block}
   .contact .wrap,.over,.routes{grid-template-columns:1fr;gap:36px}
   .route{padding:26px}
@@ -260,6 +261,8 @@ p{margin:0 0 14px}
   .landschap-onder-mob{display:block;position:absolute;left:0;right:0;top:0;bottom:0;height:100%;z-index:0;pointer-events:none}
   .landschap-onder-mob svg{width:100%;height:100%;display:block}
   .contact.met-landschap{padding-bottom:318px}
+  .contact.met-landschap.kort{padding-bottom:230px}
+  .contact.kort .landschap-onder-mob{top:auto;bottom:0;height:230px}
   .breed .glooiing{height:200px}
   .breed .glooiing svg path:first-of-type{display:none}
   .accent .rechts{margin-left:0}
