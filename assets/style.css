@@ -174,6 +174,9 @@ p{margin:0 0 14px}
 .over .foto figcaption{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:12px}
 
 .contact{background:var(--donker);color:#fff;padding:96px 0}
+.contact.met-landschap{padding-bottom:290px;position:relative;overflow:hidden}
+.landschap-onder{position:absolute;left:0;right:0;bottom:0;height:240px;z-index:0;pointer-events:none}
+.landschap-onder svg{width:100%;height:100%;display:block}
 .contact h2{color:#fff}
 .contact .eyebrow{color:var(--groen)}
 .contact .lead{color:#B6C2CE}
@@ -189,6 +192,7 @@ p{margin:0 0 14px}
 .veld{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.22);color:#fff;font-family:inherit;font-size:15.5px;padding:12px 0;margin-bottom:22px}
 .veld::placeholder{color:#7C8A98}
 .voet{background:var(--donker);border-top:1px solid rgba(255,255,255,.10);color:#8C9BA9}
+.contact.met-landschap .wrap{position:relative;z-index:1}
 .voet .wrap{display:block;padding-top:30px;padding-bottom:34px;font-size:13px}
 .voet-links{display:flex;gap:10px 32px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.10)}
 .voet-links a{color:#C6D2DE;text-decoration:none;font-size:14px}
@@ -250,6 +254,8 @@ p{margin:0 0 14px}
   .stap{grid-template-columns:40px 1fr;gap:14px}
   .accent{padding:34px}
   .breed .accent{padding:0 0 110px}
+  .landschap-onder{height:180px}
+  .contact.met-landschap{padding-bottom:210px}
   .breed .glooiing{height:200px}
   .breed .glooiing svg path:first-of-type{display:none}
   .accent .rechts{margin-left:0}
