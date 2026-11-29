@@ -200,6 +200,32 @@
         });
         li.appendChild(sub);
       }
+      // Hybride of volledig elektrisch: laat het verschil zien in plaats van het te vragen. De
+      // bezoeker kiest dit niet zelf; het hangt van de schil af. Het alternatief komt uit dezelfde
+      // rekenfunctie, met het label op 'goed' — geen tweede formule ernaast.
+      if (p[0].indexOf('armtepomp') > -1) {
+        var isVolledig = p[0].indexOf('Volledig') > -1;
+        var alt = reken({ kwh: kwh, gas: gas, iso: 'goed', afgifte: state.afgifte });
+        var altWp = alt.parts.filter(function (q) { return q[0].indexOf('armtepomp') > -1; })[0];
+        var extra = document.createElement('ul');
+        var regel = function (tekst, waarde) {
+          var r = document.createElement('li');
+          var x = document.createElement('span'); x.textContent = tekst;
+          var y = document.createElement('span'); y.textContent = waarde;
+          r.appendChild(x); r.appendChild(y); extra.appendChild(r);
+        };
+        if (!isVolledig && altWp) {
+          // Bij een onbekend label houdt deze regel zijn eigen tekst: daar is "hybride of volledig"
+          // juist de vraag die nog openstaat.
+          if (state.label === 'weetniet' && state.afgifte === 'lt') {
+            regel('of volledig elektrisch (label B of beter)', eur(round(altWp[1], 10)));
+          } else {
+            regel('Met label B of beter: volledig elektrisch', eur(round(altWp[1], 10)));
+          }
+        }
+        if (isVolledig) regel('Geen gasaansluiting meer nodig', 'vastrecht vervalt');
+        if (extra.children.length) li.appendChild(extra);
+      }
       // Toelichting onder een post, bijvoorbeeld de voorwaarde bij volledig elektrisch verwarmen.
       if (p[3]) {
         var note = document.createElement('p');
@@ -207,22 +233,6 @@
         note.style.cssText = 'margin:8px 0 0';
         note.textContent = p[3];
         li.appendChild(note);
-      }
-      // Bij een onbekend label rekent de lijst met de middenvariant (hybride), terwijl de bovenkant
-      // van de band van volledig elektrisch uitgaat. Laat die tweede mogelijkheid er dan bij staan.
-      if (state.label === 'weetniet' && state.afgifte === 'lt' && p[0].indexOf('armtepomp') > -1) {
-        var alt = reken({ kwh: kwh, gas: gas, iso: 'goed', afgifte: state.afgifte });
-        var altWp = alt.parts.filter(function (q) { return q[0].indexOf('armtepomp') > -1; })[0];
-        if (altWp) {
-          var altSub = document.createElement('ul');
-          var altRow = document.createElement('li');
-          var altA = document.createElement('span');
-          altA.textContent = 'of volledig elektrisch (label B of beter)';
-          var altB = document.createElement('span');
-          altB.textContent = eur(round(altWp[1], 10));
-          altRow.appendChild(altA); altRow.appendChild(altB);
-          altSub.appendChild(altRow); li.appendChild(altSub);
-        }
       }
       linesEl.appendChild(li);
     });
