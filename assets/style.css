@@ -256,7 +256,7 @@ p{margin:0 0 14px}
   .accent{padding:34px}
   .breed .accent{padding:0 0 110px}
   .landschap-onder{display:none}
-  .landschap-onder-mob{display:block;position:absolute;left:0;right:0;bottom:0;height:66%;z-index:0;pointer-events:none}
+  .landschap-onder-mob{display:block;position:absolute;left:0;right:0;bottom:0;height:220px;z-index:0;pointer-events:none;transform:scaleY(5.4);transform-origin:bottom}
   .landschap-onder-mob svg{width:100%;height:100%;display:block}
   .contact.met-landschap{padding-bottom:72px}
   .breed .glooiing{height:200px}
