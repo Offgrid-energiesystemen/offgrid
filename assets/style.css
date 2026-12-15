@@ -312,7 +312,34 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 /* volledige-breedte band met de verbruiksgrafiek onder de paginakop */
 .grafiekband{background:var(--wit);border-top:1px solid var(--rand);border-bottom:1px solid var(--rand);padding:52px 0}
 .grafiekband svg{background:var(--licht);border-radius:14px}
-.grafieknoot{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--muted);max-width:92ch}
+.grafieknoot{margin:26px 0 0;font-size:14px;line-height:1.6;color:var(--muted);max-width:92ch}
+/* Per moment wat de maatregelen doen: de grafiek laat de vorm zien, deze tabel het bedrag.
+   Zonder bedragen blijft "welke maatregel levert wanneer wat op" giswerk. De twee scenario's staan
+   als kolommen naast elkaar, zodat je per moment ziet wat de batterij verandert. table-layout:fixed
+   omdat de percentages anders door de inhoud worden overschreven. */
+.profieltabel{width:100%;table-layout:fixed;border-collapse:collapse;margin:32px 0 0;font-size:13.5px;line-height:1.5;text-align:left}
+.profieltabel th,.profieltabel td{padding:12px 20px 12px 0;border-bottom:1px solid rgba(211,220,229,.6);vertical-align:top}
+.profieltabel thead th{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rand);padding-bottom:9px}
+.profieltabel col.c-moment{width:13%}
+.profieltabel col.c-zonder{width:38%}
+.profieltabel col.c-met{width:49%}
+.profieltabel tbody th{font-weight:500;color:var(--donker)}
+.profieltabel tbody th em{font-style:normal;font-weight:400;color:var(--muted)}
+.profieltabel td{color:var(--tekst)}
+.profieltabel td b{font-weight:600;color:var(--donker);white-space:nowrap}
+.legenda em{font-style:normal;color:var(--muted)}
+@media (max-width:700px){
+  /* onder elkaar: elke regel wordt een blok met het moment als kop en de twee scenario's
+     gelabeld, zodat je niet hoeft te raden welke kolom je leest */
+  .profieltabel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .profieltabel,.profieltabel tbody,.profieltabel tr,.profieltabel th,.profieltabel td{display:block;width:auto}
+  .profieltabel tr{padding:14px 0;border-bottom:1px solid rgba(211,220,229,.6)}
+  .profieltabel tbody th,.profieltabel td{padding:0;border:0}
+  .profieltabel tbody th{margin-bottom:8px;font-size:14px}
+  .profieltabel td{margin-top:9px;font-size:13px}
+  .profieltabel td::before{content:attr(data-kop);display:block;margin-bottom:1px;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+}
+
 @media (max-width:760px){.grafiekband{padding:34px 0}.grafieknoot{font-size:13px}
 /* op smalle schermen wordt de liggende grafiek te klein om te lezen: alleen de grafiek scrolt horizontaal */
 .grafiekscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}

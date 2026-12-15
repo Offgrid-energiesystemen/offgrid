@@ -56,7 +56,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="assets/style.css?v=202612151">
+<link rel="stylesheet" href="assets/style.css?v=202612157">
 </head>
 <body>
 
@@ -177,6 +177,9 @@
         <div class="grafiekvak" data-grafiek="zonder">
         <svg width="500" height="232" viewBox="0 44 500 232" role="img" aria-label="Verbruik per drie uur zonder maatregelen: 43 procent zelfvoorzienend, het overschot gaat onder de lijn teruggeleverd aan het net" style="width:100%;height:auto;display:block">
     <line x1="4" y1="150" x2="466" y2="150" stroke="#BFCBD8" stroke-width="1.4"></line>
+    <line x1="116" y1="52" x2="116" y2="207" stroke="#E1E8EF" stroke-width="1" stroke-dasharray="3 5"></line>
+    <line x1="230" y1="52" x2="230" y2="207" stroke="#E1E8EF" stroke-width="1" stroke-dasharray="3 5"></line>
+    <line x1="344" y1="52" x2="344" y2="207" stroke="#E1E8EF" stroke-width="1" stroke-dasharray="3 5"></line>
     <rect x="10" y="139" width="40" height="11" fill="#A7B4C2"></rect>
     <rect x="67" y="140" width="40" height="10" fill="#A7B4C2"></rect>
     <rect x="124" y="141" width="40" height="9" fill="#A7B4C2"></rect>
@@ -218,6 +221,9 @@
         <div class="grafiekvak" data-grafiek="met">
         <svg width="500" height="232" viewBox="0 44 500 232" role="img" aria-label="Verbruik per drie uur met een batterij: 85 procent zelfvoorzienend, het overschot gaat onder de lijn de batterij in" style="width:100%;height:auto;display:block">
     <line x1="4" y1="150" x2="466" y2="150" stroke="#BFCBD8" stroke-width="1.4"></line>
+    <line x1="116" y1="52" x2="116" y2="207" stroke="#E1E8EF" stroke-width="1" stroke-dasharray="3 5"></line>
+    <line x1="230" y1="52" x2="230" y2="207" stroke="#E1E8EF" stroke-width="1" stroke-dasharray="3 5"></line>
+    <line x1="344" y1="52" x2="344" y2="207" stroke="#E1E8EF" stroke-width="1" stroke-dasharray="3 5"></line>
     <rect x="10" y="139" width="40" height="11" fill="#A7B4C2"></rect>
     <rect x="67" y="140" width="40" height="10" fill="#A7B4C2"></rect>
     <rect x="124" y="141" width="40" height="9" fill="#A7B4C2"></rect>
@@ -255,13 +261,41 @@
       </div>
       </div>
     </div>
+    <table class="profieltabel">
+      <colgroup><col class="c-moment"><col class="c-zonder"><col class="c-met"></colgroup>
+      <thead>
+        <tr><th scope="col">Moment</th><th scope="col">Zonder maatregelen</th><th scope="col">Met een batterij</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">0&ndash;6u <em>nacht</em></th>
+          <td data-kop="Zonder maatregelen"><b>0,95 kWh</b> van het net</td>
+          <td data-kop="Met een batterij"><b>0,95 kWh</b> van het net</td>
+        </tr>
+        <tr>
+          <th scope="row">6&ndash;12u <em>ochtend</em></th>
+          <td data-kop="Zonder maatregelen"><b>1,18 kWh</b> uit de panelen, <b>0,41 kWh</b> van het net, <b>1,13 kWh</b> teruggeleverd</td>
+          <td data-kop="Met een batterij"><b>1,18 kWh</b> uit de panelen, <b>0,41 kWh</b> van het net, <b>1,13 kWh</b> de batterij in</td>
+        </tr>
+        <tr>
+          <th scope="row">12&ndash;18u <em>middag</em></th>
+          <td data-kop="Zonder maatregelen"><b>2,40 kWh</b> uit de panelen, <b>3,58 kWh</b> teruggeleverd</td>
+          <td data-kop="Met een batterij"><b>2,40 kWh</b> uit de panelen, <b>3,58 kWh</b> de batterij in</td>
+        </tr>
+        <tr>
+          <th scope="row">18&ndash;24u <em>avond</em></th>
+          <td data-kop="Zonder maatregelen"><b>0,68 kWh</b> uit de panelen, <b>4,39 kWh</b> van het net</td>
+          <td data-kop="Met een batterij"><b>0,68 kWh</b> uit de panelen, <b>4,25 kWh</b> uit de batterij, <b>0,14 kWh</b> van het net</td>
+        </tr>
+      </tbody>
+    </table>
     <div class="legenda">
-      <span><i style="background:#A7B4C2"></i>uit het net</span>
-      <span><i style="background:#16BE7D"></i>je panelen</span>
-      <span><i style="background:#1A6E9E"></i>batterij</span>
-      <span><i style="background:#1F7F86"></i>teruggeleverd</span>
+      <span><i style="background:#A7B4C2"></i>uit het net <em>wat je op dat moment tekortkomt</em></span>
+      <span><i style="background:#16BE7D"></i>je panelen <em>direct gebruikt</em></span>
+      <span><i style="background:#1A6E9E"></i>batterij <em>laadt 9&ndash;16u, dekt 18&ndash;24u</em></span>
+      <span><i style="background:#1F7F86"></i>teruggeleverd <em>overschot naar het net</em></span>
     </div>
-    <p class="grafieknoot">Zelfvoorzienend is het deel van je stroom dat je zelf gebruikt in plaats van het van het net te halen. Met een batterij gaat je overschot overdag niet meer naar het net, maar de batterij in.</p>
+    <p class="grafieknoot">Zelfvoorzienend is het deel van je stroom dat je zelf gebruikt in plaats van het van het net te halen. De cijfers horen bij één dag van 10,0 kWh. Zonder batterij gaat het overschot dat je overdag overhoudt naar het net, voor een lagere vergoeding dan je 's avonds betaalt. Met een batterij gaat datzelfde overschot de batterij in en gebruik je het 's avonds zelf.</p>
     <div class="nadruk">
       <p>Meer zelfvoorzienend wonen betekent effectiever omgaan met je eigen energie, en dus lagere maandlasten.</p>
     </div>
