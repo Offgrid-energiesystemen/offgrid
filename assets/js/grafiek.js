@@ -22,6 +22,28 @@
       { t: "15u", v: 1.40, r: [["van de panelen", 1.40], ["naar de batterij", 1.00]] },
       { t: "18u", v: 2.58, r: [["van de panelen", 0.68], ["uit de batterij", 1.90]] },
       { t: "21u", v: 2.49, r: [["uit het net", 0.14], ["uit de batterij", 2.35]] }
+    ],
+    // vijftig procent meer opwek; de vraag blijft gelijk
+    panelen: [
+      { t: "0u",  v: 0.50, r: [["uit het net", 0.50]] },
+      { t: "3u",  v: 0.45, r: [["uit het net", 0.45]] },
+      { t: "6u",  v: 0.72, r: [["uit het net", 0.24], ["van de panelen", 0.48]] },
+      { t: "9u",  v: 0.86, r: [["van de panelen", 0.86], ["teruggeleverd", 2.12]] },
+      { t: "12u", v: 1.00, r: [["van de panelen", 1.00], ["teruggeleverd", 4.37]] },
+      { t: "15u", v: 1.40, r: [["van de panelen", 1.40], ["teruggeleverd", 2.20]] },
+      { t: "18u", v: 2.58, r: [["uit het net", 1.56], ["van de panelen", 1.02]] },
+      { t: "21u", v: 2.49, r: [["uit het net", 2.49]] }
+    ],
+    // anderhalve kilowattuur van de avond naar de middag
+    verschuiven: [
+      { t: "0u",  v: 0.50, r: [["uit het net", 0.50]] },
+      { t: "3u",  v: 0.45, r: [["uit het net", 0.45]] },
+      { t: "6u",  v: 0.72, r: [["uit het net", 0.40], ["van de panelen", 0.32]] },
+      { t: "9u",  v: 0.86, r: [["van de panelen", 0.86], ["teruggeleverd", 1.13]] },
+      { t: "12u", v: 2.50, r: [["van de panelen", 2.50], ["teruggeleverd", 1.08]] },
+      { t: "15u", v: 1.40, r: [["van de panelen", 1.40], ["teruggeleverd", 1.00]] },
+      { t: "18u", v: 1.08, r: [["uit het net", 0.40], ["van de panelen", 0.68]] },
+      { t: "21u", v: 2.49, r: [["uit het net", 2.49]] }
     ]
   };
 
@@ -70,8 +92,11 @@
       // net boven de bovenrand van het tekenvlak. Komt hij daarbij op de kop van de kaart
       // terecht, dan houdt de percentageregel hem tegen: dat is het hoogste punt dat hij mag
       // gebruiken, zodat de titel van de kaart altijd leesbaar blijft.
-      var pct = vak.parentElement && vak.parentElement.querySelector(".pct");
-      var grens = pct ? pct.getBoundingClientRect().top - w.top : 0;
+      // Het venster mag niet over de kop van de kaart vallen. Dat was de percentageregel, maar sinds
+      // er een aanname-regel onder staat, is dat te hoog: het venster dekte het percentage af. De
+      // bovengrens is nu de bovenkant van het tekenvlak zelf; de balken eronder mogen wijken, het
+      // venster heeft een eigen achtergrond.
+      var grens = 2;
       var wenst = k.top - w.top - 6 - tip.offsetHeight;
       tip.style.top = Math.round(Math.max(wenst, grens)) + "px";
     }
