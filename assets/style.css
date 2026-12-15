@@ -8,7 +8,7 @@
 :root{--gutter:40px;--donker:#151A21;--donker2:#1B222B;--groen:#16BE7D;--blauw:#1A6E9E;--blauw-licht:rgba(26,110,158,.09);--tekst:#3D4A5C;--muted:#6B7A8C;--licht:#F6F8FA;--rand:#D3DCE5;--wit:#FFFFFF}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Barlow','DIN Alternate','Helvetica Neue',sans-serif;color:var(--tekst);background:var(--wit);-webkit-font-smoothing:antialiased;line-height:1.6}
-img{max-width:100%}a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto}a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
 .sectie{padding:96px 0}.sectie.krap{padding:76px 0}
 .lichtvlak{background:var(--licht)}
@@ -387,24 +387,17 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 .bestel .doos li{font-size:15.5px;line-height:1.55;padding-left:26px;position:relative;color:var(--tekst)}
 .bestel .doos li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;background:var(--groen);transform:rotate(45deg)}
 
-/* De prijs en de bestelknop meteen in de hero. Wie hier landt, komt van "Ik wil direct inzicht":
-   die wil weten wat het kost en waar hij bestelt, niet eerst vier schermen lezen. Een raster in
-   plaats van een rij die omslaat: de link hoort onder de tekst, niet als losse regel linksonder. */
-.bestelstrook{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 22px;align-items:center;margin:34px 0 0;padding:18px 24px;max-width:760px;border:1px solid var(--rand);background:var(--wit)}
+/* De prijs meteen in de hero. Geen knop meer: het bestelblok staat direct onder de hero, dus een
+   tweede "Bestel de meter" zou dubbelop zijn. */
+.bestelstrook{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;align-items:baseline;margin:34px 0 0;padding:18px 24px;max-width:760px;border:1px solid var(--rand);background:var(--wit)}
 .bestelstrook .bs-prijs{grid-column:1;grid-row:1;display:flex;align-items:baseline;gap:10px;margin:0}
 .bestelstrook .bs-lbl{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--groen)}
 .bestelstrook .bs-bedrag{font-size:30px;font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--donker);white-space:nowrap}
 .bestelstrook .bs-tekst{grid-column:2;grid-row:1;margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
-.bestelstrook .knop{grid-column:3;grid-row:1;padding:12px 20px}
-.bestelstrook .tekstlink{grid-column:2;grid-row:2;justify-self:start;font-size:14px;color:var(--muted)}
 @media (max-width:640px){
-  /* één kolom: prijs, wat je krijgt, de knop, de uitweg -- in die volgorde, en de knop blijft
-     boven de vouw van een telefoonscherm. */
-  .bestelstrook{grid-template-columns:1fr;gap:12px;margin-top:28px;padding:16px 18px}
+  .bestelstrook{grid-template-columns:1fr;gap:8px;margin-top:28px;padding:16px 18px}
   .bestelstrook .bs-prijs{grid-column:1;grid-row:1}
   .bestelstrook .bs-tekst{grid-column:1;grid-row:2}
-  .bestelstrook .knop{grid-column:1;grid-row:3;text-align:center}
-  .bestelstrook .tekstlink{grid-column:1;grid-row:4;justify-self:start}
 }
 
 @media (max-width:980px){
