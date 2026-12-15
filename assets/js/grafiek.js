@@ -29,8 +29,13 @@
     return n.toFixed(2).replace(".", ",") + " kWh";
   }
 
-  function bouw(u) {
-    var html = '<span class="gtip-kop">' + u.t + " \u00b7 " + nl(u.v) + "</span>";
+  // Het moment erbij in de hover: de bezoeker vraagt niet "hoeveel om 12 uur" maar "wat levert het
+  // in de middag op". De vier momenten zijn dezelfde als de stippellijnen in de grafiek (6, 12 en 18
+  // uur), zodat beeld en cijfer elkaar dekken.
+  var MOMENT = ["nacht", "nacht", "ochtend", "ochtend", "middag", "middag", "avond", "avond"];
+
+  function bouw(u, n) {
+    var html = '<span class="gtip-kop">' + u.t + " \u00b7 " + MOMENT[n] + " \u00b7 vraag " + nl(u.v) + "</span>";
     u.r.forEach(function (rij) {
       html += '<span class="gtip-rij"><span>' + rij[0] + "</span><b>" + nl(rij[1]) + "</b></span>";
     });
@@ -47,7 +52,7 @@
     function toon(n) {
       var u = rijen[n];
       if (!u) return;
-      tip.innerHTML = bouw(u);
+      tip.innerHTML = bouw(u, n);
       tip.hidden = false;
       zones.forEach(function (z, i) { z.classList.toggle("bij", i === n); });
 
