@@ -16,34 +16,18 @@
     met: [
       { t: "0u",  v: 0.50, r: [["uit het net", 0.50]] },
       { t: "3u",  v: 0.45, r: [["uit het net", 0.45]] },
-      { t: "6u",  v: 0.72, r: [["uit het net", 0.41], ["van de panelen", 0.32]] },
-      { t: "9u",  v: 0.86, r: [["van de panelen", 0.86], ["naar de batterij", 1.13]] },
-      { t: "12u", v: 1.00, r: [["van de panelen", 1.00], ["naar de batterij", 2.58]] },
-      { t: "15u", v: 1.40, r: [["van de panelen", 1.40], ["naar de batterij", 1.00]] },
-      { t: "18u", v: 2.58, r: [["van de panelen", 0.68], ["uit de batterij", 1.90]] },
-      { t: "21u", v: 2.49, r: [["uit het net", 0.14], ["uit de batterij", 2.35]] }
-    ],
-    // vijftig procent meer opwek; de vraag blijft gelijk
-    panelen: [
-      { t: "0u",  v: 0.50, r: [["uit het net", 0.50]] },
-      { t: "3u",  v: 0.45, r: [["uit het net", 0.45]] },
-      { t: "6u",  v: 0.72, r: [["uit het net", 0.24], ["van de panelen", 0.48]] },
-      { t: "9u",  v: 0.86, r: [["van de panelen", 0.86], ["teruggeleverd", 2.12]] },
-      { t: "12u", v: 1.00, r: [["van de panelen", 1.00], ["teruggeleverd", 4.37]] },
-      { t: "15u", v: 1.40, r: [["van de panelen", 1.40], ["teruggeleverd", 2.20]] },
-      { t: "18u", v: 2.58, r: [["uit het net", 1.56], ["van de panelen", 1.02]] },
-      { t: "21u", v: 2.49, r: [["uit het net", 2.49]] }
-    ],
-    // anderhalve kilowattuur van de avond naar de middag
-    verschuiven: [
-      { t: "0u",  v: 0.50, r: [["uit het net", 0.50]] },
-      { t: "3u",  v: 0.45, r: [["uit het net", 0.45]] },
-      { t: "6u",  v: 0.72, r: [["uit het net", 0.40], ["van de panelen", 0.32]] },
-      { t: "9u",  v: 0.86, r: [["van de panelen", 0.86], ["teruggeleverd", 1.13]] },
-      { t: "12u", v: 2.50, r: [["van de panelen", 2.50], ["teruggeleverd", 1.08]] },
-      { t: "15u", v: 1.40, r: [["van de panelen", 1.40], ["teruggeleverd", 1.00]] },
-      { t: "18u", v: 1.08, r: [["uit het net", 0.40], ["van de panelen", 0.68]] },
-      { t: "21u", v: 2.49, r: [["uit het net", 2.49]] }
+      { t: "6u",  v: 0.72, r: [["uit het net", 0.24], ["van de panelen", 0.48]],
+        x: [["extra panelen", "+0,16 kWh"]] },
+      { t: "9u",  v: 0.86, r: [["van de panelen", 0.86], ["naar de batterij", 2.12]],
+        x: [["extra panelen", "+1,13 kWh"]] },
+      { t: "12u", v: 2.50, r: [["van de panelen", 2.50], ["naar de batterij", 2.59], ["teruggeleverd", 0.28]],
+        x: [["slim regelen", "+1,50 kWh vraag"], ["extra panelen", "+1,79 kWh opwek"]] },
+      { t: "15u", v: 1.40, r: [["van de panelen", 1.40], ["teruggeleverd", 2.20]],
+        x: [["extra panelen", "+1,20 kWh opwek"]] },
+      { t: "18u", v: 2.58, r: [["van de panelen", 1.02], ["uit de batterij", 1.56]],
+        x: [["slim regelen", "\u22121,50 kWh vraag"], ["extra panelen", "+0,34 kWh opwek"]] },
+      { t: "21u", v: 1.08, r: [["uit de batterij", 1.08]],
+        x: [["batterij", "dekt de avond"]] }
     ]
   };
 
@@ -61,6 +45,15 @@
     u.r.forEach(function (rij) {
       html += '<span class="gtip-rij"><span>' + rij[0] + "</span><b>" + nl(rij[1]) + "</b></span>";
     });
+    // Na de opbouw van de balk volgt wat de maatregelen op dit moment doen. Zo zie je per tijdvak
+    // niet alleen "batterij 2,59 kWh" maar ook dat de panelen er 1,79 kWh bij hebben gebracht en dat
+    // er 1,50 kWh vraag naar dit moment is verschoven.
+    if (u.x && u.x.length) {
+      html += '<span class="gtip-scheid"></span>';
+      u.x.forEach(function (e) {
+        html += '<span class="gtip-rij gtip-eff"><span>' + e[0] + "</span><b>" + e[1] + "</b></span>";
+      });
+    }
     return html;
   }
 

@@ -333,7 +333,7 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 /* de toelichting achter elk label is een gewone regel, geen cursief: het is uitleg, geen citaat */
 .legenda em{font-style:normal;color:var(--muted)}
 @media (max-width:760px){.legenda{gap:8px 18px;font-size:12.5px}}
-@media (max-width:640px){.gtip{min-width:0;max-width:230px;padding:9px 11px;font-size:12px;line-height:1.45}}
+@media (max-width:640px){.gtip{min-width:0;max-width:214px;padding:8px 10px;font-size:11.5px;line-height:1.38}.gtip-scheid{margin:6px 0 5px}}
 
 /* hoveren over de grafiek: tooltip per tijdvak van drie uur */
 .grafiekvak{position:relative}
@@ -351,6 +351,9 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 .gtip-kop{display:block;font-weight:700;margin-bottom:7px;color:#FFFFFF}
 .gtip-rij{display:flex;justify-content:space-between;gap:18px;color:#D0D2D5}
 .gtip-rij b{color:#FFFFFF;font-weight:700;white-space:nowrap}
+/* scheiding tussen "waar de balk uit bestaat" en "wat de maatregel hier doet" */
+.gtip-scheid{display:block;height:1px;background:rgba(255,255,255,.16);margin:8px 0 7px}
+.gtip-eff span,.gtip-eff b{color:#A9BACB;font-weight:400}
 @media (max-width:760px){
   /* op mobiel is de grafiek klein: de tooltip compact houden zodat hij niet alles afdekt */
   .gtip{font-size:11.5px;line-height:1.4;padding:8px 10px;min-width:168px}
