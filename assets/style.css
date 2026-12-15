@@ -312,7 +312,7 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 /* volledige-breedte band met de verbruiksgrafiek onder de paginakop */
 .grafiekband{background:var(--wit);border-top:1px solid var(--rand);border-bottom:1px solid var(--rand);padding:52px 0}
 .grafiekband svg{background:var(--licht);border-radius:14px}
-.grafieknoot{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--muted);max-width:92ch}
+.grafieknoot{margin:26px 0 0;font-size:14px;line-height:1.6;color:var(--muted);max-width:92ch}
 @media (max-width:760px){.grafiekband{padding:34px 0}.grafieknoot{font-size:13px}
 /* op smalle schermen wordt de liggende grafiek te klein om te lezen: alleen de grafiek scrolt horizontaal */
 .grafiekscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -322,17 +322,27 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 .pct{margin:0 0 18px!important;font-size:14px;color:var(--muted)}
 .pct-n{font-size:34px;font-weight:800;color:#8B98A5;vertical-align:-4px}
 .pct-n.pct-groen{color:#2A8A63}
+/* de aanname waaronder het percentage geldt, klein onder de kop: zonder die regel is het
+   percentage een claim in plaats van een rekenvoorbeeld */
+.pct-aanname{margin:-12px 0 18px;font-size:13px;line-height:1.45;color:var(--muted);max-width:34ch}
 
 /* legenda onder de twee grafiekkaarten */
 .legenda{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:24px;font-size:13.5px;color:var(--tekst)}
 .legenda span{display:inline-flex;align-items:center;gap:9px}
 .legenda i{width:13px;height:13px;display:inline-block}
+/* de toelichting achter elk label is een gewone regel, geen cursief: het is uitleg, geen citaat */
+.legenda em{font-style:normal;color:var(--muted)}
 @media (max-width:760px){.legenda{gap:8px 18px;font-size:12.5px}}
+@media (max-width:640px){.gtip{min-width:0;max-width:214px;padding:8px 10px;font-size:11.5px;line-height:1.38}.gtip-scheid{margin:6px 0 5px}}
 
 /* hoveren over de grafiek: tooltip per tijdvak van drie uur */
 .grafiekvak{position:relative}
 .grafiekvak .zone{cursor:pointer}
 .grafiekvak .zone.bij{fill:rgba(26,110,158,.07)}
+/* een aangeklikt tijdvak mag geen zwarte focusrand krijgen; met het toetsenbord blijft de
+   aanduiding wel zichtbaar, want dan is hij het enige houvast */
+.grafiekvak .zone:focus{outline:none}
+.grafiekvak .zone:focus-visible{outline:2px solid var(--blauw);outline-offset:-2px}
 .gtip{position:absolute;z-index:6;transform:translateX(-50%);
   background:var(--donker);color:var(--wit);padding:11px 13px;min-width:212px;
   box-shadow:0 14px 30px rgba(28,37,55,.24);pointer-events:none;font-size:13px;line-height:1.5}
@@ -341,6 +351,9 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 .gtip-kop{display:block;font-weight:700;margin-bottom:7px;color:#FFFFFF}
 .gtip-rij{display:flex;justify-content:space-between;gap:18px;color:#D0D2D5}
 .gtip-rij b{color:#FFFFFF;font-weight:700;white-space:nowrap}
+/* scheiding tussen "waar de balk uit bestaat" en "wat de maatregel hier doet" */
+.gtip-scheid{display:block;height:1px;background:rgba(255,255,255,.16);margin:8px 0 7px}
+.gtip-eff span,.gtip-eff b{color:#A9BACB;font-weight:400}
 @media (max-width:760px){
   /* op mobiel is de grafiek klein: de tooltip compact houden zodat hij niet alles afdekt */
   .gtip{font-size:11.5px;line-height:1.4;padding:8px 10px;min-width:168px}
