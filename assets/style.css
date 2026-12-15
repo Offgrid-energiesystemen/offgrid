@@ -400,13 +400,19 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 .bestel .doos li{font-size:15.5px;line-height:1.55;padding-left:26px;position:relative;color:var(--tekst)}
 .bestel .doos li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;background:var(--groen);transform:rotate(45deg)}
 
-/* De samenvatting meteen in de hero: vier stappen, dertig dagen. */
-.bestelstrook{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;align-items:baseline;margin:34px 0 0;padding:18px 24px;width:max-content;max-width:100%;border:1px solid var(--rand);background:var(--wit)}
-.bestelstrook .bs-prijs{grid-column:1;grid-row:1;display:flex;align-items:baseline;gap:10px;margin:0}
-.bestelstrook .bs-lbl{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--groen)}
-.bestelstrook .bs-bedrag{font-size:30px;font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--donker);white-space:nowrap}
-@media (max-width:640px){
-  .bestelstrook{gap:8px;margin-top:28px;padding:16px 18px}
+/* De vier stappen meteen in de hero: de eigen sectie verderop vervalt daarmee. */
+.sr-kop{font-size:19px;font-weight:400;letter-spacing:-.01em;margin:34px 0 0;color:var(--donker)}
+.sr-kop em{font-style:normal;color:var(--groen)}
+.stappenrij{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--rand);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stappenrij li{margin:0;display:flex;flex-direction:column;gap:5px}
+.stappenrij .n{font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.stappenrij h3{font-size:15px;font-weight:500;line-height:1.3;margin:0;color:var(--donker)}
+.stappenrij p{font-size:13.5px;line-height:1.5;margin:0;color:var(--muted)}
+@media (max-width:900px){
+  .stappenrij{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@media (max-width:560px){
+  .stappenrij{grid-template-columns:1fr;gap:16px}
 }
 
 @media (max-width:980px){
