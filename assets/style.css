@@ -173,6 +173,11 @@ p{margin:0 0 14px}
 .over .foto{margin:0}
 .over .foto img{width:100%;max-width:400px;height:auto;display:block;border-radius:2px}
 .over .foto figcaption{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+/* Kop links, één doorlopende tekst ernaast. De tekstkolom is breder dan bij de gewone .over, zodat
+   de alinea in minder regels past en er geen halve kolom leeg blijft. Geen kader: het is tekst. */
+.over.tekst-breed{grid-template-columns:.72fr 1.28fr;align-items:start;gap:48px}
+.over.tekst-breed .waarom-tekst p{font-size:17px;line-height:1.65;margin:0;max-width:78ch;
+  color:var(--tekst);text-wrap:pretty}
 
 .contact{background:var(--donker);color:#fff;padding:96px 0}
 .contact.met-landschap{padding-bottom:270px;position:relative;overflow:hidden}
@@ -248,6 +253,7 @@ p{margin:0 0 14px}
   .landschap-mob{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.75}
   .landschap-mob svg{width:100%;height:100%;display:block}
   .contact .wrap,.over,.routes{grid-template-columns:1fr;gap:36px}
+  .over.tekst-breed{grid-template-columns:1fr;gap:24px}
   .route{padding:26px}
   .drie,.zek,.ontw{grid-template-columns:1fr}
   .drie > div,.zek > div,.ontw > div{border-right:0;border-bottom:1px solid rgba(255,255,255,.12);padding:24px 0}
@@ -408,20 +414,11 @@ body:has(.pkop + .sectie) .pkop{padding-bottom:36px}
 .stappenrij .n{font-size:12px;letter-spacing:.1em;color:var(--muted)}
 .stappenrij h3{font-size:15px;font-weight:500;line-height:1.3;margin:0;color:var(--donker)}
 .stappenrij p{font-size:13.5px;line-height:1.5;margin:0;color:var(--muted)}
-/* Vier redenen naast elkaar, op de maat van de stappenrij maar zonder nummers: het zijn
-   argumenten, geen stappen. De streep erboven scheidt ze van de kop. */
-.puntenrij{list-style:none;margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--rand);
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.puntenrij li{margin:0}
-.puntenrij h3{font-size:17px;font-weight:500;line-height:1.3;margin:0 0 8px;color:var(--donker)}
-.puntenrij p{font-size:15.5px;line-height:1.55;margin:0;color:var(--tekst)}
 @media (max-width:900px){
   .stappenrij{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .puntenrij{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 }
 @media (max-width:560px){
   .stappenrij{grid-template-columns:1fr;gap:16px}
-  .puntenrij{grid-template-columns:1fr;gap:18px;margin-top:26px}
 }
 
 @media (max-width:980px){
